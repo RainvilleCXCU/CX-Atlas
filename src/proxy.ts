@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 const { fetchWordPressRedirects } = require("./utils/redirects");
 const { fetchVanityByPath } = require("./utils/vanity");
  
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const vanityPathMatch = process.env.NEXT_PUBLIC_VANITY_PATH_MATCH ? new RegExp(process.env.NEXT_PUBLIC_VANITY_PATH_MATCH) : new RegExp('/(disclosures/.*)');
   
@@ -30,7 +30,7 @@ export async function middleware(request: NextRequest) {
     // return NextResponse.next();
   }
 
-  console.log('MIDDLEWARE');
+  console.log("PROXY");
   console.log(pathname);
   console.log(vanityPathMatch);
 

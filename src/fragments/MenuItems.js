@@ -18,6 +18,7 @@ fragment NavigationMenuItemFragment on MenuItem {
                   uri
                   label
                   parentDatabaseId
+                  cssClasses
               }
           }
       }

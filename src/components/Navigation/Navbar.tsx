@@ -57,6 +57,7 @@ function DesktopHeaderNavigation(props: HeaderNavigationProps) {
                                                         }
                                                         <ul className="cx-nav__dropdown-menu-list" key={`list-${index}-${title.databaseId}`}>
                                                             {title?.childItems?.nodes?.map((navLink, index) => {
+                                                                if (navLink.cssClasses?.includes('cx-hidden')) return null;
                                                                 return (
                                                                     <li key={`${index}-${navLink.databaseId}`}>
                                                                         <Link href={navLink.uri || ''} passHref className='dropdown-item cx-nav__dropdown-item'
@@ -87,6 +88,7 @@ function DesktopHeaderNavigation(props: HeaderNavigationProps) {
                                                     }
                                                     <ul className="cx-nav__dropdown-menu-list" key={`list-${index}-${title.databaseId}`}>
                                                         {title?.childItems?.nodes?.map((navLink, index) => {
+                                                            if (navLink.cssClasses?.includes('cx-hidden')) return null;
                                                             return (
                                                                 <li key={`item-${index}-${navLink.databaseId}`}>
                                                                     <Link href={navLink.uri || ''} passHref className='dropdown-item cx-nav__dropdown-item'
@@ -148,25 +150,26 @@ function MobileHeaderNavigation(props: HeaderNavigationProps) {
                                     <ul className="accordion-body cx-nav__accordion-body">
                                         {link.childItems.nodes?.map((title, index) => {
                                             return (
-                                                        <li key={`collapse-${index}-${title.label}`}  className={ title.label != '[column]' ? 'cx-nav__accordion-section' : 'cx-nav__accordion-section-no-heading' }>
-                                                            {
-                                                                title.label != '[column]' &&
-                                                                <h3 className='cx-h5 no-margin--top'>{title.label}</h3>
-                                                            }
+                                                <li key={`collapse-${index}-${title.label}`}  className={ title.label != '[column]' ? 'cx-nav__accordion-section' : 'cx-nav__accordion-section-no-heading' }>
+                                                    {
+                                                        title.label != '[column]' &&
+                                                        <h3 className='cx-h5 no-margin--top'>{title.label}</h3>
+                                                    }
 
-                                                            <ul className='cx-nav__accordion-list'>
-                                                                {title.childItems.nodes && title.childItems.nodes ?.map((navLink, index) => {
-                                                                    return (
-                                                                        <li id={`menu-item-${navLink.databaseId}`} key={`${index}-${navLink.databaseId}`}>
-                                                                            <Link href={navLink.uri || ''} passHref className='accordion-item cx-nav__accordion-item-link'
-                                                                                onClick={() => props.setNavOpen(false)}
-                                                                            >{parseHtml(navLink.label ?? "")}
-                                                                            </Link>
-                                                                        </li>
-                                                                    )
-                                                                })}
-                                                            </ul>
-                                                        </li>
+                                                    <ul className='cx-nav__accordion-list'>
+                                                        {title.childItems.nodes && title.childItems.nodes ?.map((navLink, index) => {
+                                                            if (navLink.cssClasses?.includes('cx-hidden')) return null;
+                                                            return (
+                                                                <li id={`menu-item-${navLink.databaseId}`} key={`${index}-${navLink.databaseId}`}>
+                                                                    <Link href={navLink.uri || ''} passHref className='accordion-item cx-nav__accordion-item-link'
+                                                                        onClick={() => props.setNavOpen(false)}
+                                                                    >{parseHtml(navLink.label ?? "")}
+                                                                    </Link>
+                                                                </li>
+                                                            )
+                                                        })}
+                                                    </ul>
+                                                </li>
                                             )
                                         })}
                                     </ul>
