@@ -1,6 +1,7 @@
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import { files } from "../lib/externalFiles";
 import { addJSAsset } from "lib/enqueuedFiles";
+import PersonyzeHead from "components/ThirdParty/personyze";
 
 
 const STYLEGUIDE_HREF = `/wp-content/themes/CXCU/assets/${process.env.NEXT_PUBLIC_styleguideVersion || "latest"}/cxcuatlas.css${process.env.NEXT_PUBLIC_CACHE ? "?cache=" + process.env.NEXT_PUBLIC_CACHE : '' }`;
@@ -23,6 +24,8 @@ class CXDoc extends Document {
             />
           )}
           {/* <style>{`body { display: block !important }`}</style> */}
+          {/* Personyze must be in the initial HTML, ahead of first paint — see personyze.tsx */}
+          <PersonyzeHead />
           <link href='https://www.googletagmanager.com' rel='dns-prefetch' />
           <link href={process.env.NEXT_PUBLIC_WORDPRESS_URL} rel='dns-prefetch' />
           {

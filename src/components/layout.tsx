@@ -7,7 +7,6 @@
 // const Clarity = dynamic(() => import('components/ThirdParty/clarity'), {ssr:true});
 
 import GTM from 'components/ThirdParty/gtm';
-import Personyze from 'components/ThirdParty/personyze';
 import HotJar from 'components/ThirdParty/hotjar';
 import Qualtrics from 'components/ThirdParty/qualtrics';
 import Spectrum from 'components/ThirdParty/spectrum';
@@ -103,10 +102,6 @@ const BaseLayout: FC<BaseLayoutProps> = ({ props, children = <></>, pageTitle, t
         <GTM
             id={gtmId}
             enabled={gtmEnabled} />
-        <Personyze
-            id={personyzeId}
-            enabled={personyzeEnabled}
-            domains={personyzeDomains} />
         {hotjarEnabled &&
         <HotJar
             id={hotjarId}
