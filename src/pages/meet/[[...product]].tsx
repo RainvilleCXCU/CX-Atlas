@@ -5,7 +5,6 @@ import { NavigationMenuItemFragment } from 'fragments/MenuItems';
 import { ThirdPartySettingsFragment } from 'fragments/ThirdParty';
 import { HeaderSettingsFragment } from 'fragments/HeaderSettings';
 const GTM = dynamic(() => import('components/ThirdParty/gtm'), {ssr:false});
-const Personyze = dynamic(() => import('components/ThirdParty/personyze'), {ssr:false});
 const HotJar = dynamic(() => import('components/ThirdParty/hotjar'), {ssr:false});
 const Qualtrics = dynamic(() => import('components/ThirdParty/qualtrics'), {ssr:false});
 const Spectrum = dynamic(() => import('components/ThirdParty/spectrum'), {ssr:false});
@@ -86,10 +85,6 @@ export default function Component(props) {
   <GTM
     id={gtmId}
     enabled={gtmEnabled} />
-  <Personyze
-    id={personyzeId}
-    enabled={personyzeEnabled}
-    domains={personyzeDomains} />
   {hotjarEnabled &&
   <HotJar
     id={hotjarId}
