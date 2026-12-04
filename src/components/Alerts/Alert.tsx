@@ -2,15 +2,28 @@ import { Store } from "context/store";
 import { parseHtml } from "lib/parser";
 import { useContext, useEffect, useState, Fragment } from "react";
 import { useCookies } from "react-cookie";
-import { Alert as AlertType } from "utils/alerts";
+import { Alert as AlertType, fetchAlerts } from "utils/alerts";
 
 export interface AlertProps {
   id?: string;
-  alerts?: AlertType[];
+  pageId?: string | number;
 }
 
-function Alert({ id = "alertdefault", alerts }: AlertProps): React.JSX.Element {
+function Alert({ id = "alertdefault", pageId }: AlertProps): React.JSX.Element {
   const [loaded, setLoaded] = useState(false);
+  const [alerts, setAlerts] = useState<AlertType[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchAlerts(pageId).then((data) => {
+      if (!cancelled) {
+        setAlerts(data);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pageId]);
   const [cookies, setCookie] = useCookies(["alertClosed"]);
   const [state] = useContext(Store);
   const [alertsClosed, setAlertsClosed] = useState<string[]>([]);
@@ -23,8 +36,6 @@ function Alert({ id = "alertdefault", alerts }: AlertProps): React.JSX.Element {
   const closeAlert = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     const alertName = (e.target as HTMLButtonElement).dataset.alertName;
-
-    console.log("Closing alert:", alertName);
 
     // Handle the existing cookie value properly
     let existingClosed: string[] = [];
@@ -65,9 +76,7 @@ function Alert({ id = "alertdefault", alerts }: AlertProps): React.JSX.Element {
   }
 
   useEffect(() => {
-    console.log("Loaded alertClosed from cookies:", cookies.alertClosed);
     if (cookies.alertClosed) {
-      console.log(`closed alert type: ${typeof cookies.alertClosed}`);
       const alertsClosedFromCookies: string[] =
         typeof cookies.alertClosed === "number"
           ? [cookies.alertClosed.toString()]
@@ -82,7 +91,6 @@ function Alert({ id = "alertdefault", alerts }: AlertProps): React.JSX.Element {
   return (
     <>
       {!state?.search?.isOpen &&
-        alerts &&
         alerts.length > 0 &&
         alerts.map((post, index) => (
           <Fragment key={`${post?.name}-${index}`}>

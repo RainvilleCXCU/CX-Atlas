@@ -2,7 +2,6 @@ import dynamic from 'next/dynamic';
 import { gql } from '@apollo/client';
 import * as MENUS from '../constants/menus';
 import { BlogInfoFragment } from '../fragments/GeneralSettings';
-import { AlertFragment } from 'fragments/Alerts';
 import { NavigationMenuItemFragment } from 'fragments/MenuItems';
 import { ThirdPartySettingsFragment } from 'fragments/ThirdParty';
 import { HeaderSettingsFragment } from 'fragments/HeaderSettings';
@@ -238,7 +237,6 @@ Component.query = gql`
   ${BlogInfoFragment}
   ${NavigationMenuItemFragment}
   ${ThirdPartySettingsFragment}
-  ${AlertFragment}
   ${HeaderSettingsFragment}
   query Get404(
     $headerLocation: MenuLocationEnum
@@ -259,13 +257,6 @@ Component.query = gql`
       ...ThirdPartySettingsFragment
     }
 
-    cxAlerts: cXAlerts(first: 50) {
-        edges {
-          node{
-            ...AlertsFragment
-          }
-        }
-    }
     footerMenuItems: menuItems(where: { location: $footerLocation }, first: 255) {
       nodes {
         ...NavigationMenuItemFragment

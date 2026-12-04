@@ -1,6 +1,5 @@
 import * as MENUS from 'constants/menus';
 import { BlogInfoFragment } from '../../fragments/GeneralSettings';
-import { AlertFragment } from 'fragments/Alerts';
 import { NavigationMenuItemFragment } from 'fragments/MenuItems';
 import { ThirdPartySettingsFragment } from 'fragments/ThirdParty';
 import { HeaderSettingsFragment } from 'fragments/HeaderSettings';
@@ -90,7 +89,6 @@ Component.query = gql`
   ${BlogInfoFragment}
   ${NavigationMenuItemFragment}
   ${ThirdPartySettingsFragment}
-  ${AlertFragment}
   ${HeaderSettingsFragment}
   query GetSearchData(
     $searchTerm: String!
@@ -193,13 +191,6 @@ Component.query = gql`
       }
     }
 
-    cxAlerts: cXAlerts(first: 50) {
-        edges {
-          node{
-            ...AlertsFragment
-          }
-        }
-    }
     footerMenuItems: menuItems(where: { location: $footerLocation }, first: 255) {
       nodes {
         ...NavigationMenuItemFragment
@@ -221,7 +212,6 @@ if(process.env.NEXT_PUBLIC_SEARCH_APPLIANCE === 'searchwp' || !process.env.NEXT_
   ${BlogInfoFragment}
   ${NavigationMenuItemFragment}
   ${ThirdPartySettingsFragment}
-  ${AlertFragment}
   ${HeaderSettingsFragment}
   query GetSearchData(
     $searchTerm: String!
@@ -280,13 +270,6 @@ if(process.env.NEXT_PUBLIC_SEARCH_APPLIANCE === 'searchwp' || !process.env.NEXT_
       }
     }
 
-    cxAlerts: cXAlerts(first: 50) {
-        edges {
-          node{
-            ...AlertsFragment
-          }
-        }
-    }
     footerMenuItems: menuItems(where: { location: $footerLocation }, first: 255) {
       nodes {
         ...NavigationMenuItemFragment

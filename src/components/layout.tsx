@@ -22,13 +22,10 @@ import Header from 'components/Header/Header';
 import Footer from 'components/Footer/Footer';
 // const SEO = dynamic(()=> import('components/SEO/SEO'), {ssr:true});
 import SEO from './SEO/SEO';
-import Alert from 'components/Alerts/Alert';
 import Loading from 'components/common/loading';
 import { parseHtml } from 'lib/parser';
 import { Suspense, FC } from 'react';
 import SmartBannerComponent from './Device/SmartAppBanner';
-import { getActiveAlerts } from 'utils/alerts';
-// const Alert = dynamic(() => import('components/Alerts/Alert'), {ssr:true});
 // const Loading = dynamic(() => import('components/common/loading'), {ssr:true});
 interface BaseLayoutProps {
     props?
@@ -71,7 +68,6 @@ const BaseLayout: FC<BaseLayoutProps> = ({ props, children = <></>, pageTitle, t
     };
     const headerSettings = props?.data?.headerSettings; 
     const { footerUtilities, footerAppIcons, footerSocialIcons } = props?.data?.footerSettings;
-    const activeAlerts = getActiveAlerts(props?.data?.cxAlerts?.nodes ?? [], databaseId);
     
     title = pageTitle ? pageTitle : title;
 	return (
@@ -130,7 +126,7 @@ const BaseLayout: FC<BaseLayoutProps> = ({ props, children = <></>, pageTitle, t
                             mobileLogo={siteMobileLogo}
                             mobileLogoWidth={siteMobileLogoWidth}
                             menuItems={primaryMenu}
-                            activeAlerts={activeAlerts}
+                            pageId={databaseId}
                             headerSettings={headerSettings}
 
                             showButtons={template.toLowerCase() === 'full width' || template.toLowerCase() === 'default'}

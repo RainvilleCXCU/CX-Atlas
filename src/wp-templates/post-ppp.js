@@ -1,7 +1,6 @@
 import { gql } from '@apollo/client';
 import * as MENUS from '../constants/menus';
 import { BlogInfoFragment } from '../fragments/GeneralSettings';
-import { AlertFragment } from '../fragments/Alerts';
 import { NavigationMenuItemFragment } from '../fragments/MenuItems';
 import { parseHtml } from 'lib/parser';
 import { ThirdPartySettingsFragment } from 'fragments/ThirdParty';
@@ -83,7 +82,6 @@ Component.query = gql`
   ${BlogInfoFragment}
   ${NavigationMenuItemFragment}
   ${ThirdPartySettingsFragment}
-  ${AlertFragment}
   ${HeaderSettingsFragment}
   query GetPagePreviewData(
     $pageId: String
@@ -171,11 +169,6 @@ Component.query = gql`
       ...ThirdPartySettingsFragment
     }
 
-    cxAlerts: cXAlerts(first: 50) {
-      nodes {
-        ...AlertsFragment
-      }
-    }
     footerMenuItems: menuItems(where: { location: $footerLocation }, first: 255) {
       nodes {
         ...NavigationMenuItemFragment

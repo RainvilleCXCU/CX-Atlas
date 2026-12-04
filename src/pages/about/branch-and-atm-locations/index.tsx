@@ -1,6 +1,5 @@
 import * as MENUS from "constants/menus";
 import { BlogInfoFragment } from "../../../fragments/GeneralSettings";
-import { AlertFragment } from '../../../fragments/Alerts';
 import { NavigationMenuItemFragment } from 'fragments/MenuItems';
 import { ThirdPartySettingsFragment } from 'fragments/ThirdParty';
 import { HeaderSettingsFragment } from 'fragments/HeaderSettings';
@@ -16,7 +15,6 @@ import Header from 'components/Header/Header';
 import Footer from 'components/Footer/Footer';
 // const SEO = dynamic(()=> import('components/SEO/SEO'));
 import { parseHtml } from "lib/parser";
-const Alert = dynamic(() => import('components/Alerts/Alert'), {ssr:false});
 const Modal = dynamic(() => import("components/Modal/modal"));
 import {isModalOpenContext, modalContentContext} from 'components/Modal/modalContext';
 import GlobalMantlLinkHandler from 'components/ExternalLinks/GlobalMantlLinkHandler';
@@ -41,7 +39,6 @@ import dynamic from "next/dynamic";
 import Locations from "components/Locations/view";
 import ErrorBoundary from "components/common/ErrorBoundary";
 import { GetServerSidePropsContext } from "next";
-import { getActiveAlerts } from "utils/alerts";
 export default function Page() {
   const props = useQuery<any>(Page.query, {
     variables: Page.variables(),
@@ -111,7 +108,6 @@ export default function Page() {
   // const [isLoading, setLoading] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(null);
-  const activeAlerts = getActiveAlerts(props?.data?.cxAlerts?.nodes || [], databaseId);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalContent, setModalContent] = useState(null);
   const { setLocationSettings } = useContext(locationSettingsContext);
@@ -169,7 +165,7 @@ export default function Page() {
         title={siteTitle}
         description={siteDescription}
         logo={siteLogo}
-        activeAlerts={activeAlerts}
+        pageId={databaseId}
         desktopLogo={siteDesktopLogo}
         desktopLogoWidth={siteDesktopLogoWidth}
         mobileLogo={siteMobileLogo}
@@ -256,7 +252,6 @@ Page.query = gql`
   ${BlogInfoFragment}
   ${NavigationMenuItemFragment}
   ${ThirdPartySettingsFragment}
-  ${AlertFragment}
   ${HeaderSettingsFragment}
   query GetLocationPageData(
     $headerLocation: MenuLocationEnum
@@ -303,11 +298,6 @@ Page.query = gql`
       locationsNoResults
     }
 
-    cxAlerts: cXAlerts(first: 50) {
-      nodes {
-        ...AlertsFragment
-      }
-    }
     footerMenuItems: menuItems(
       where: { location: $footerLocation }
       first: 255

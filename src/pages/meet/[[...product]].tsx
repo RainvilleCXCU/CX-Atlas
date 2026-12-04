@@ -16,7 +16,6 @@ import Header from 'components/Header/Header';
 import Footer from 'components/Footer/Footer';
 // const SEO = dynamic(()=> import('components/SEO/SEO'));
 import { parseHtml } from "lib/parser";
-const Alert = dynamic(() => import('components/Alerts/Alert'), {ssr:false});
 const Modal = dynamic(() => import("components/Modal/modal"));
 import {isModalOpenContext, modalContentContext} from 'components/Modal/modalContext';
 import GlobalMantlLinkHandler from 'components/ExternalLinks/GlobalMantlLinkHandler';
@@ -24,10 +23,8 @@ import Loading from "components/common/loading";
 import { getNextServerSideProps } from "@faustwp/core";
 import { GetServerSidePropsContext } from "next";
 import Head from "next/head";
-import { AlertFragment } from 'fragments/Alerts';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
-import { getActiveAlerts } from 'utils/alerts';
 import { useRouter } from 'next/router';
 
 export default function Component(props) {
@@ -69,7 +66,6 @@ export default function Component(props) {
 
   const { scheduler } = props?.data?.widgetSettings;
 
-  const activeAlerts = getActiveAlerts(props?.data?.cxAlerts?.nodes || [], databaseId);
     // const productName = product && product !== ':path*' ? product.charAt(0).toUpperCase() + product.slice(1) : '';
     const productName = props.product && props.product !== ':path*' ? props.product.split('-').map(word => { 
         return word.charAt(0).toUpperCase() + word.slice(1)
@@ -172,7 +168,6 @@ Component.query = gql`
   ${BlogInfoFragment}
   ${NavigationMenuItemFragment}
   ${ThirdPartySettingsFragment}
-  ${AlertFragment}
   ${HeaderSettingsFragment}
   query GetMediaCenterData(
     $headerLocation: MenuLocationEnum
@@ -196,13 +191,6 @@ Component.query = gql`
       ...ThirdPartySettingsFragment
     }
 
-    cxAlerts: cXAlerts(first: 50) {
-      edges {
-        node {
-          ...AlertsFragment
-        }
-      }
-    }
     footerMenuItems: menuItems(
       where: { location: $footerLocation }
       first: 255
