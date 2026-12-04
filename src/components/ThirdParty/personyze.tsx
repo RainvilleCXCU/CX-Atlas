@@ -14,14 +14,54 @@
  * (selectors supplied by hold-0.js) until Personyze responds, capped by the
  * 3s pz-prehide removal timer below.
  *
- * Configured by env (the WP third-party settings are not available to
- * _document): NEXT_PUBLIC_PERSONYZE_ID enables it, and
- * NEXT_PUBLIC_PERSONYZE_DOMAINS overrides the tracked domains.
+ * Configured from the WP third-party settings (personyzeEnabled/personyzeId,
+ * WP admin > third-party settings), which _document reads out of the page's
+ * server props. NEXT_PUBLIC_PERSONYZE_ID / NEXT_PUBLIC_PERSONYZE_DOMAINS are
+ * optional local/dev overrides and are inlined at build time.
+ * Tracked domains stay on DEFAULT_DOMAINS (the WP personyzeDomains value was
+ * never used by the previous setup either).
  */
 const DEFAULT_DOMAINS = 'connexuscu.org *.connexuscu.org';
 
-export function PersonyzeHead(): React.JSX.Element | null {
-	const id = parseInt(process.env.NEXT_PUBLIC_PERSONYZE_ID ?? '', 10);
+export interface PersonyzeSettings {
+	personyzeEnabled?: string | boolean | null;
+	personyzeId?: string | number | null;
+}
+
+/**
+ * Pull the WP third-party settings (queried via the ThirdParty fragment) out of
+ * a Faust page's props:
+ *  - WP template pages:          pageProps.__TEMPLATE_QUERY_DATA__
+ *  - getNextServerSideProps pages: pageProps.data
+ * The Apollo cache is a last resort only: ROOT_QUERY layout is an Apollo
+ * internal and changes if the field ever takes arguments or an id.
+ *
+ * Any page that should run Personyze must include thirdPartySettings in its
+ * query. A Faust page without it logs a server warning instead of silently
+ * dropping Personyze.
+ */
+export function getPersonyzeSettings(pageProps: any): PersonyzeSettings | undefined {
+	const settings = pageProps?.__TEMPLATE_QUERY_DATA__?.thirdPartySettings
+		?? pageProps?.data?.thirdPartySettings
+		?? pageProps?.__APOLLO_STATE__?.ROOT_QUERY?.thirdPartySettings
+		?? undefined;
+
+	if (!settings && pageProps?.__APOLLO_STATE__) {
+		console.warn('[personyze] Page has Faust data but no thirdPartySettings; Personyze not rendered.');
+	}
+	return settings;
+}
+
+function resolveId(settings?: PersonyzeSettings): number {
+	const envId = parseInt(process.env.NEXT_PUBLIC_PERSONYZE_ID ?? '', 10);
+	if (envId) return envId;
+	const enabled = settings?.personyzeEnabled;
+	if (enabled !== true && enabled !== 'true') return 0;
+	return parseInt(String(settings?.personyzeId ?? ''), 10) || 0;
+}
+
+export function PersonyzeHead({ settings }: { settings?: PersonyzeSettings }): React.JSX.Element | null {
+	const id = resolveId(settings);
 	if (!id) return null;
 	const domains = process.env.NEXT_PUBLIC_PERSONYZE_DOMAINS || DEFAULT_DOMAINS;
 
