@@ -45,6 +45,9 @@ interface ModalContent {
     // Full-width band above the body; padding then applies to the body.
     header?: React.ReactNode;
     bodyStyle?: React.CSSProperties;
+    // Dialog keyboard support: moves focus into the modal on open, keeps Tab
+    // inside it, closes on Escape and returns focus to the opener on close.
+    manageFocus?: boolean;
   }
   interface IModalContentContext {
     modalContent: ModalContent;

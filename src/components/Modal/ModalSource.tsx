@@ -3,7 +3,6 @@ import { isModalOpenContext, modalContentContext } from "./modalContext";
 
 export interface Props {
   modalId: string;
-  title?: string;
   maxWidth?: string;
   cancelText?: string;
   cancelClassNames?: string;
@@ -43,7 +42,6 @@ function splitPadding(style?: React.CSSProperties) {
  */
 function ModalSource({
   modalId,
-  title,
   maxWidth,
   cancelText,
   cancelClassNames,
@@ -57,9 +55,9 @@ function ModalSource({
 
   // Keep the latest props in a ref so the document listener (registered once
   // per id) always opens the current content.
-  const latest = useRef({ title, maxWidth, cancelText, cancelClassNames, contentStyle, contentClassNames, header, children, setIsModalOpen, setModalContent });
+  const latest = useRef({ maxWidth, cancelText, cancelClassNames, contentStyle, contentClassNames, header, children, setIsModalOpen, setModalContent });
   useEffect(() => {
-    latest.current = { title, maxWidth, cancelText, cancelClassNames, contentStyle, contentClassNames, header, children, setIsModalOpen, setModalContent };
+    latest.current = { maxWidth, cancelText, cancelClassNames, contentStyle, contentClassNames, header, children, setIsModalOpen, setModalContent };
   });
 
   useEffect(() => {
@@ -71,8 +69,8 @@ function ModalSource({
         ? splitPadding(p.contentStyle)
         : { contentStyle: p.contentStyle, bodyStyle: undefined };
       p.setModalContent({
-        title: p.title || undefined,
-        hideTitle: !p.title,
+        hideTitle: true,
+        manageFocus: true,
         copy: null,
         html: '',
         component: <>{p.children}</>,

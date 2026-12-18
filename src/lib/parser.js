@@ -207,7 +207,6 @@ export const parseHtml = (html) => {
                 return (
                     <ModalSource
                         modalId={attribs['data-modal-id']}
-                        title={attribs?.['data-modal-title']}
                         maxWidth={attribs?.['data-modal-max-width']}
                         cancelText={attribs?.['data-modal-cancel-text']}
                         cancelClassNames={attribs?.['data-modal-cancel-class']}
