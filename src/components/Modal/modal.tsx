@@ -89,8 +89,7 @@ function Modal({
     return () => document.documentElement.classList.remove('cx-modal-open');
   }, [])
 
-  // Keyboard support for dialogs that opt in (the CX Modal block sets
-  // manageFocus). Modals that don't set it behave exactly as before.
+  // Keyboard support for modals that opt in via manageFocus.
   const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!manageFocus) return;
@@ -100,7 +99,7 @@ function Modal({
 
     const focusables = () =>
       Array.from(content.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
       )).filter((el) => el.getClientRects().length > 0 && !el.closest('[hidden], [inert]'));
 
     // Name the dialog after its first heading, if it has one.
