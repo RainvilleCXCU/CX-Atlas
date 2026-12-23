@@ -30,7 +30,7 @@ interface Props {
   menuItems?;
   headerSettings?;
   template?: string;
-  activeAlerts?: Array<any>;
+  pageId?: string | number;
   ctas?: Array<CTAProps>;
 }
 
@@ -51,7 +51,7 @@ const Header = ({
   menuItems,
   headerSettings,
   template,
-  activeAlerts,
+  pageId,
   ctas
 }: Props): React.JSX.Element => {
 
@@ -62,7 +62,6 @@ const Header = ({
     header?: HTMLElement | null;
     pageContent?: HTMLElement | null;
     smartBanner?: HTMLElement | null;
-    alertBanner?: NodeListOf<HTMLElement> | null;
   }>({});
   const lastScrollTop = useRef(0);
   const resizeTimeoutId = useRef<NodeJS.Timeout | null>(null);
@@ -89,11 +88,12 @@ const Header = ({
       header: document.querySelector('.cx-header'),
       pageContent: document.querySelector('#page') || document.querySelector('#main'),
       smartBanner: document.querySelector('.smartbanner-container'),
-      alertBanner: document.querySelectorAll('#alert-banner')
     };
 
     const handleScroll = () => {
-      const { header, pageContent, smartBanner, alertBanner } = elementRefs.current;
+      const { header, pageContent, smartBanner } = elementRefs.current;
+      // Alerts load asynchronously, so look them up on each scroll
+      const alertBanner = document.querySelectorAll<HTMLElement>('#alert-banner');
       if (!header) return;
 
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -161,10 +161,7 @@ const Header = ({
 
   return (
     <>
-    {
-        activeAlerts?.length > 0 &&
-        <Alert alerts={activeAlerts} />
-    }
+    <Alert pageId={pageId} />
     <header className={`cx-header${navOpen ? ' nav-open' : ''}`}>      
       {(showLogo || showUtilityNav) &&
         <section className="cx-header__util-nav cx-header__desktop">

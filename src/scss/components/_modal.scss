@@ -33,3 +33,26 @@ html.cx-modal-open {
         }
     }
 }
+// CX Modal block with a header band (components/Modal/ModalSource.tsx): the
+// header sits flush with the modal's edges, so padding moves from the content
+// box to the body below it. Block padding, when set, arrives inline on the body.
+.cx-container-modal--force-close .cx-container-modal__content.cx-container-modal__content--has-header {
+    padding: 0;
+    // Clip the header's background to the box's rounded corners.
+    overflow: hidden;
+    > .cx-modal-header {
+        flex-shrink: 0;
+    }
+    // The styleguide scrolls `.cx-container-modal__content > span`; with a
+    // header that span sits inside the body, so the body scrolls instead and
+    // the header stays put.
+    > .cx-container-modal__body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+}
+.cx-container-modal__body {
+    padding: 24px;
+}

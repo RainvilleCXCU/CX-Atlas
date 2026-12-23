@@ -57,6 +57,7 @@ const Tooltip = dynamic(() => import("components/Tooltip/Tooltip"), {ssr: false}
 const CXBio = dynamic(() => import("components/CXBio/Bio"), {ssr: false});
 const Confetti = dynamic(() => import("components/Confetti/Confetti"), {ssr: false});
 const ProductCard = dynamic(() => import("components/ProductCard/ProductCard"), {ssr: false});
+const ModalSource = dynamic(() => import("components/Modal/ModalSource"), {ssr: false});
 
 const findChildren = (element, att, value) => {
     let children = [];
@@ -190,6 +191,29 @@ export const parseHtml = (html) => {
             else if (name === 'table' && attribs?.class?.includes("tablepress-responsive")) {
                 return (
                     <div className="cx-table--responsive"><table {...attributesToProps(attribs)}>{domToReact(children, options)}</table></div>
+                )
+            }
+
+            // CX Modal block (acf/modal): content for the shared modal, opened by
+            // any link to "#<data-modal-id>". Renders nothing in place.
+            else if (name === 'div' && attribs?.['data-modal-id'] !== undefined) {
+                // Optional header band, lifted out so the modal can render it
+                // full-width above the body.
+                const headerNode = children.find(c => c?.attribs?.['data-modal-header'] !== undefined);
+                const bodyNodes = headerNode ? children.filter(c => c !== headerNode) : children;
+                const extraClasses = (attribs?.class || '').split(/\s+/)
+                    .filter(c => c && c !== 'cx-modal-source' && c !== 'wp-block-acf-modal')
+                    .join(' ');
+                return (
+                    <ModalSource
+                        modalId={attribs['data-modal-id']}
+                        maxWidth={attribs?.['data-modal-max-width']}
+                        cancelText={attribs?.['data-modal-cancel-text']}
+                        cancelClassNames={attribs?.['data-modal-cancel-class']}
+                        contentStyle={attribs?.style ? attributesToProps({ style: attribs.style }).style : undefined}
+                        contentClassNames={extraClasses}
+                        header={headerNode ? domToReact([headerNode], options) : undefined}
+                    >{domToReact(bodyNodes, options)}</ModalSource>
                 )
             }
 

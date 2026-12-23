@@ -1,12 +1,10 @@
 import { gql } from '@apollo/client';
 import * as MENUS from '../../constants/menus';
 import { BlogInfoFragment } from '../../fragments/GeneralSettings';
-import { AlertFragment } from '../../fragments/Alerts';
 import { NavigationMenuItemFragment } from 'fragments/MenuItems';
 import { ThirdPartySettingsFragment } from 'fragments/ThirdParty';
 import { HeaderSettingsFragment } from 'fragments/HeaderSettings';
 const GTM = dynamic(() => import('components/ThirdParty/gtm'), {ssr:false});
-const Personyze = dynamic(() => import('components/ThirdParty/personyze'), {ssr:false});
 const HotJar = dynamic(() => import('components/ThirdParty/hotjar'), {ssr:false});
 const Qualtrics = dynamic(() => import('components/ThirdParty/qualtrics'), {ssr:false});
 const Spectrum = dynamic(() => import('components/ThirdParty/spectrum'), {ssr:false});
@@ -26,7 +24,6 @@ import {
 import { parseHtml } from 'lib/parser';
 import productCache from '../../utils/productCache';
 import widgetCache from '../../utils/widgetCache';
-const Alert = dynamic(() => import('components/Alerts/Alert'), {ssr:false});
 const Modal = dynamic(() => import("components/Modal/modal"));
 import {isModalOpenContext, modalContentContext} from 'components/Modal/modalContext';
 import GlobalMantlLinkHandler from 'components/ExternalLinks/GlobalMantlLinkHandler';
@@ -41,7 +38,6 @@ import Container from 'components/Blocks/Container';
 import Columns from 'components/Blocks/Columns';
 import Column from 'components/Blocks/Column';
 import { bridgeFlowSettingsContext } from 'context/bridgeFlowSettings';
-import { getActiveAlerts } from 'utils/alerts';
 import Member from 'components/Products/Member';
 
 export default function Component(props) {
@@ -56,7 +52,6 @@ export default function Component(props) {
     // const { footerUtilities, footerAppIcons, footerSocialIcons } = props?.data?.footerSettings;
     
     widget ? widget?.replace(/account=none/gi, `account=${product.title.replace(' ', '-').toLowerCase()}`) : '';
-    const activeAlerts = getActiveAlerts(props?.data?.cxAlerts?.nodes ?? [], databaseId);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalContent, setModalContent] = useState(null);    
 
@@ -104,10 +99,6 @@ export default function Component(props) {
             <GTM
               id={gtmId}
               enabled={gtmEnabled} />
-            <Personyze
-              id={personyzeId}
-              enabled={personyzeEnabled}
-              domains={personyzeDomains} />
             {hotjarEnabled &&
             <HotJar
               id={hotjarId}
@@ -132,7 +123,7 @@ export default function Component(props) {
                     description={siteDescription}
                     logo={siteLogo}
                     desktopLogo={siteDesktopLogo}
-                    activeAlerts={activeAlerts}
+                    pageId={databaseId}
                     desktopLogoWidth={siteDesktopLogoWidth}
                     mobileLogo={siteMobileLogo}
                     mobileLogoWidth={siteMobileLogoWidth}
@@ -192,7 +183,6 @@ Component.variables = (props) => {
     ${BlogInfoFragment}
     ${NavigationMenuItemFragment}
     ${ThirdPartySettingsFragment}
-    ${AlertFragment}
     ${HeaderSettingsFragment}
     query GetHomePageData(
       $footerLocation: MenuLocationEnum
@@ -214,13 +204,6 @@ Component.variables = (props) => {
         bridgeFlow {
             bridgeFlowSettings {
                 preApplicationFormId
-            }
-        }
-        cxAlerts: cXAlerts(first: 50) {
-            edges {
-                node{
-                ...AlertsFragment
-                }
             }
         }
         footerMenuItems: menuItems(where: { location: $footerLocation }, first: 255) {

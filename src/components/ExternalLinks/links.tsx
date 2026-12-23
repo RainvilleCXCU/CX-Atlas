@@ -40,7 +40,8 @@ function ExternalLink({
             cancelText: 'Stay here',
             continueText: 'Continue',
             continueLink: linkRef.current.href,
-            target: '_blank'
+            target: '_blank',
+            manageFocus: true
         })
         setIsModalOpen(true);
         }
