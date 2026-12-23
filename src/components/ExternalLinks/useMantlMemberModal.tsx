@@ -42,7 +42,8 @@ function useMantlMemberModal(): (href: string) => void {
       document.body.classList.remove('is-navigating');
       setModalContent({
         component: <Member widgetHtml={widgetHtml} account={account} promoCode={promoCode} productcode={productcode} referralsource={referralsource} />,
-        maxWidth: '861px'
+        maxWidth: '861px',
+        manageFocus: true
       });
       setIsModalOpen(true);
     };

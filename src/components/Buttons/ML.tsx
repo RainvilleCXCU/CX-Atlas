@@ -74,7 +74,8 @@ function MLButton({
                     bodyTakeover: true,
                     centerText: true,
                     // html
-                    component: formComponent
+                    component: formComponent,
+                    manageFocus: true
                 })
                 setIsModalOpen(true);
             } 

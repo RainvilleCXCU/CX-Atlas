@@ -7,7 +7,6 @@ import { HeaderSettingsFragment } from 'fragments/HeaderSettings';
 import { parseHtml } from "lib/parser";
 import { getNextStaticProps } from "@faustwp/core";
 import { GetStaticPropsContext } from "next";
-import { AlertFragment } from 'fragments/Alerts';
 import BaseLayout from 'components/layout';
 import { useRouter } from 'next/router';
 
@@ -72,7 +71,6 @@ Component.query = gql`
   ${BlogInfoFragment}
   ${NavigationMenuItemFragment}
   ${ThirdPartySettingsFragment}
-  ${AlertFragment}
   ${HeaderSettingsFragment}
   query GetFAQ(
     $slug: String
@@ -106,13 +104,6 @@ Component.query = gql`
       ...ThirdPartySettingsFragment
     }
 
-    cxAlerts: cXAlerts(first: 50) {
-      edges {
-        node {
-          ...AlertsFragment
-        }
-      }
-    }
     footerMenuItems: menuItems(
       where: { location: $footerLocation }
       first: 255

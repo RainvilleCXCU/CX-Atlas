@@ -35,6 +35,19 @@ interface ModalContent {
     target?;
     children?;
     classNames?;
+    // Optional extras used by the CX Modal block (ModalSource.tsx). When left
+    // unset the modal renders exactly as it did before they existed.
+    hideTitle?: boolean;
+    contentStyle?: React.CSSProperties;
+    contentClassNames?: string;
+    // Replaces the cancel button's default classes when set.
+    cancelClassNames?: string;
+    // Full-width band above the body; padding then applies to the body.
+    header?: React.ReactNode;
+    bodyStyle?: React.CSSProperties;
+    // Dialog keyboard support: moves focus into the modal on open, keeps Tab
+    // inside it, closes on Escape and returns focus to the opener on close.
+    manageFocus?: boolean;
   }
   interface IModalContentContext {
     modalContent: ModalContent;
